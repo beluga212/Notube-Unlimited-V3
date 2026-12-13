@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="NOTUBE UNLIMITED - espace multimédia gratuit">
+<link rel="manifest" href="/manifest.json">
+<title>NOTUBE UNLIMITED V3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#090711;--glass:#ffffff08;--glass2:#ffffff0d;
+ --border:#ffffff15;--purple:#a879ff;--pink:#df83ff;
+ --muted:#a19caf;--green:#4be0a4;--red:#ff718c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -20%,#482b7650,transparent 45%),radial-gradient(ellipse at 0% 50%,#34205030,transparent 45%),var(--bg);color:#fff;font-family:Outfit,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:235px;padding:24px 17px;background:#100d19c9;border-right:1px solid var(--border);backdrop-filter:blur(25px);z-index:10;display:flex;flex-direction:column}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px;padding:5px 9px 35px}
+.logo span{background:linear-gradient(90deg,#a879ff,#e18bff);background-clip:text;color:transparent}
+.logo small{font-size:9px;color:#c5a5ff;border:1px solid #9c76ce60;padding:4px 6px;border-radius:6px;vertical-align:middle}
+.group{font-size:9px;letter-spacing:2px;color:#777184;padding:10px}
+.nav{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:#aaa5b7;background:transparent;border:1px solid transparent;text-align:left;margin:3px 0;font-size:12px;font-weight:600;transition:.2s}
+.nav:hover,.nav.active{color:#fff;background:linear-gradient(110deg,#a879ff26,#d879ff10);border-color:#b28aff38}
+.nav i{font-style:normal;font-size:18px;width:22px;text-align:center}
+.side-bottom{margin-top:auto;padding:14px;border:1px solid #b18aff30;background:linear-gradient(140deg,#9c6aff15,#e47aff08);border-radius:15px}
+.side-bottom b{font-size:12px}.side-bottom p{font-size:10px;color:var(--muted);line-height:1.6}
+.free{font-size:10px;color:var(--green);font-weight:800}
+.main{margin-left:235px;min-height:100vh}
+.topbar{height:68px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:#100d19a8;backdrop-filter:blur(20px);position:sticky;top:0;z-index:8}
+.top-title{font-size:13px;font-weight:700}
+.top-right{display:flex;align-items:center;gap:11px}
+.top-pill{border:1px solid #b18aff45;background:#a879ff13;color:#d4bdff;border-radius:30px;padding:7px 11px;font-size:9px;font-weight:800}
+.avatar{width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#8154ed,#dc70ef);display:grid;place-items:center;font-weight:900}
+.content{width:min(1050px,93%);margin:32px auto 70px}
+.page{display:none;animation:enter .35s ease}
+.page.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{color:#c6a4ff;font-size:9px;letter-spacing:2.5px;font-weight:800}
+.hero{margin-bottom:23px}
+h1{font-size:clamp(32px,5vw,47px);letter-spacing:-2px;line-height:1.08;margin:11px 0}
+.gradient{background:linear-gradient(90deg,#a879ff,#e28aff,#b88aff);background-clip:text;color:transparent}
+.sub{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:23px 0}
+.stat,.card{border:1px solid var(--border);background:linear-gradient(145deg,#ffffff0d,#ffffff04);backdrop-filter:blur(18px);box-shadow:0 15px 50px #0002,inset 0 1px #ffffff08;border-radius:18px}
+.stat{padding:16px}
+.stat-head{font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.stat-icon{font-size:16px}
+.stat strong{display:block;font-size:27px;margin-top:12px}
+.stat small{font-size:9px;color:#777184}
+.card{padding:20px;margin-top:16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.card-head h3{font-size:13px;margin:0}
+.card-head small{color:var(--muted);font-size:9px}
+.inputbox{display:flex;gap:8px;background:#080710a8;border:1px solid #ffffff20;padding:7px;border-radius:13px;transition:.25s}
+.inputbox:focus-within{border-color:#ac82ff;box-shadow:0 0 0 3px #a879ff17}
+.inputbox input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:11px;font-size:12px}
+.btn{border:1px solid transparent;border-radius:10px;padding:12px 16px;font-size:11px;font-weight:800;transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.primary{background:linear-gradient(105deg,#8959ed,#c46bea);color:white;box-shadow:0 5px 25px #a879ff32}
+.soft{background:#ffffff0c;border-color:var(--border);color:#e0d7ef}
+.danger{background:#ff718c15;border-color:#ff718c35;color:#ff9bad}
+#status{font-size:10px;color:var(--muted);margin:13px 3px 0;min-height:16px}
+.preview{display:none;grid-template-columns:140px 1fr;gap:14px;align-items:center;background:#0807108c;border:1px solid var(--border);border-radius:13px;padding:10px;margin-top:15px}
+.preview img{width:140px;height:88px;object-fit:cover;border-radius:9px}
+.preview h4{font-size:13px;margin:0 0 6px}.preview p{font-size:10px;color:var(--muted);margin:0}
+.formats{display:none;margin-top:18px}
+.fheading{font-size:10px;color:#c4b8d7;letter-spacing:1.5px;font-weight:800;margin:20px 0 10px;display:flex;justify-content:space-between}
+.fheading small{font-size:9px;color:#797184;letter-spacing:0}
+.format-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.format{background:#ffffff08;border:1px solid #ffffff17;border-radius:13px;padding:12px;text-align:left;color:white;min-height:82px;transition:.22s}
+.format:hover{border-color:#a879ff;background:#a879ff18;transform:translateY(-2px)}
+.format.active{border-color:#a879ff;background:#a879ff20;box-shadow:inset 0 0 0 1px #a879ff}
+.format .ico{font-size:19px;margin-bottom:7px}
+.format b{display:block;font-size:11px}
+.format small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+.jobs{display:grid;gap:10px}
+.job{background:#08071080;border:1px solid var(--border);border-radius:13px;padding:13px}
+.jobtop{display:flex;justify-content:space-between;gap:10px}
+.jobname{font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.jobmeta{font-size:9px;color:var(--muted);margin-top:5px}
+.state{font-size:9px;border-radius:20px;padding:5px 8px;height:max-content;background:#a879ff20;color:#d7c3ff;white-space:nowrap}
+.state.done{background:#4be0a41b;color:#69edb3}
+.state.error,.state.cancelled{background:#ff718c20;color:#ff9bad}
+.track{height:5px;background:#ffffff16;border-radius:20px;margin-top:12px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#9361f6,#e187ff);transition:width .5s;border-radius:20px}
+.jobfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
+.jobfoot small{font-size:9px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:#c5a2ff;font-size:10px;font-weight:800;padding:5px}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+.history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff10}
+.history-row:last-child{border:0}
+.history-title{font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.history-meta{font-size:9px;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:6px;flex-shrink:0}
+.player{display:grid;grid-template-columns:65px 1fr;gap:14px;align-items:center}
+.disc{width:65px;height:65px;border-radius:15px;background:linear-gradient(135deg,#7147c4,#d47cff);display:grid;place-items:center;font-size:26px;box-shadow:0 5px 24px #a879ff30}
+.player-title{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.player-meta{font-size:10px;color:var(--muted);margin:4px 0}
+audio{width:100%;height:34px;margin-top:7px;accent-color:#b37aff}
+.metadata-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{font-size:9px;color:var(--muted);display:block;margin:0 0 6px}
+.field input{width:100%;background:#080710;border:1px solid var(--border);border-radius:9px;color:white;padding:11px;font-size:11px;outline:0}
+.field input:focus{border-color:var(--purple)}
+.library-select{width:100%;background:#080710;border:1px solid var(--border);color:white;border-radius:10px;padding:12px;font-size:11px;outline:0}
+.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#211a31ed;border:1px solid #a879ff60;color:white;padding:12px 17px;border-radius:12px;font-size:11px;z-index:30;transition:.25s;box-shadow:0 10px 40px #0009}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:25px;color:#6e687d;font-size:9px}
+.mobile-nav{display:none}
+@media(max-width:780px){
+ .sidebar{width:65px;padding:20px 8px;align-items:center}
+ .logo{font-size:0;padding:5px 0 35px}.logo:first-letter{font-size:22px}
+ .logo small,.group,.nav span:not(.ico),.side-bottom{display:none}
+ .nav{width:45px;height:45px;justify-content:center;padding:0}
+ .main{margin-left:65px}
+}
+@media(max-width:520px){
+ .content{width:94%;margin:24px auto 45px}
+ .topbar{height:60px;padding:0 4%}
+ .top-pill{font-size:8px}
+ .stats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.stat-head{font-size:9px}
+ .card{padding:14px}
+ .inputbox{flex-wrap:wrap}.inputbox input{flex-basis:100%}.inputbox button{width:100%}
+ .format-grid{grid-template-columns:repeat(2,1fr)}
+ .preview{grid-template-columns:95px 1fr}.preview img{width:95px;height:75px}
+ .metadata-grid{grid-template-columns:1fr}
+ .history-row{align-items:flex-start}.actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">NO<span>TUBE</span> <small>V3</small></div>
+ <div class="group">WORKSPACE</div>
+ <button class="nav active" data-page="home"><i>⌂</i><span>Dashboard</span></button>
+ <button class="nav" data-page="queue"><i>⇩</i><span>Download Manager</span></button>
+ <button class="nav" data-page="history"><i>◷</i><span>Bibliothèque</span></button>
+ <div class="group">STUDIO</div>
+ <button class="nav" data-page="player"><i>♫</i><span>Audio Player</span></button>
+ <button class="nav" data-page="metadata"><i>✎</i><span>Metadata Studio</span></button>
+ <button class="nav" data-page="playlist"><i>▤</i><span>Playlist Manager</span></button>
+ <div class="side-bottom"><b>✦ ULTRA PLAN</b><p>Toutes les fonctions accessibles gratuitement.</p><div class="free">● FREE FOREVER</div></div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+ <div class="top-title" id="pageTitle">Dashboard</div>
+ <div class="top-right"><span class="top-pill">✦ ULTRA GLASS EDITION</span><div class="avatar">N</div></div>
+</header>
+
+<main class="content">
+<section class="page active" id="page-home">
+ <div class="hero">
+  <div class="eyebrow">✦ YOUR PERSONAL MEDIA HUB</div>
+  <h1>Welcome to your<br><span class="gradient">Unlimited Studio.</span></h1>
+  <div class="sub">Tout ton univers multimédia, au même endroit.</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-head">Bibliothèque <span class="stat-icon">◷</span></div><strong id="statTotal">0</strong><small>Fichiers terminés</small></div>
+  <div class="stat"><div class="stat-head">Actifs <span class="stat-icon">⚡</span></div><strong id="statRunning">0</strong><small>En cours</small></div>
+  <div class="stat"><div class="stat-head">Stockage <span class="stat-icon">▣</span></div><strong id="statStorage">0 MB</strong><small>Utilisé par les fichiers</small></div>
+ </div>
+
+ <div class="card">
+  <div class="card-head"><h3>✦ Nouveau téléchargement</h3><small>PASTE YOUR LINK</small></div>
+  <div class="inputbox">
+   <input id="url" type="url" placeholder="Colle ton lien ici...">
+   <button class="btn primary" id="analyze">Analyser ↗</button>
+  </div>
+  <div id="status">Prêt à analyser un contenu compatible.</div>
+  <div class="preview" id="preview">
+   <img id="thumb" alt="Miniature">
+   <div><h4 id="videoTitle"></h4><p id="videoMeta"></p></div>
+  </div>
+  <div class="formats" id="formats">
+   <div class="fheading">♫ AUDIO <small>SELECT YOUR QUALITY</small></div>
+   <div class="format-grid">
+    <button class="format" data-format="mp3_128"><div class="ico">🎵</div><b>MP3 128</b><small>Standard</small></button>
+    <button class="format" data-format="mp3_192"><div class="ico">🎧</div><b>MP3 192</b><small>Haute qualité</small></button>
+    <button class="format active" data-format="mp3_320"><div class="ico">💎</div><b>MP3 320 HD</b><small>Maximum encodage</small></button>
+    <button class="format" data-format="m4a"><div class="ico">🎼</div><b>M4A</b><small>Audio</small></button>
+    <button class="format" data-format="wav"><div class="ico">🔊</div><b>WAV</b><small>Non compressé</small></button>
+   </div>
+   <div class="fheading">▣ VIDEO <small>UP TO 4K IF AVAILABLE</small></div>
+   <div class="format-grid">
+    <button class="format" data-format="mp4_360"><div class="ico">📱</div><b>MP4 360p</b><small>Économique</small></button>
+    <button class="format" data-format="mp4_480"><div class="ico">📺</div><b>MP4 480p</b><small>Standard</small></button>
+    <button class="format" data-format="mp4_720"><div class="ico">⚡</div><b>MP4 720p</b><small>HD</small></button>
+    <button class="format" data-format="mp4_1080"><div class="ico">🔥</div><b>MP4 1080p</b><small>Full HD</small></button>
+    <button class="format" data-format="mp4_1440"><div class="ico">💜</div><b>MP4 2K</b><small>1440p</small></button>
+    <button class="format" data-format="mp4_2160"><div class="ico">👑</div><b>MP4 4K</b><small>2160p</small></button>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="card-head"><h3>⚡ Activité récente</h3><button class="linkbtn" data-goto="queue">Tout voir →</button></div>
+  <div class="jobs" id="recentJobs"><div class="empty">Aucune activité pour le moment.</div></div>
+ </div>
+</section>
+
+<section class="page" id="page-queue">
+ <div class="hero"><div class="eyebrow">DOWNLOAD CENTER</div><h1>Download <span class="gradient">Manager.</span></h1><div class="sub">Gère tes tâches et suis leur progression.</div></div>
+ <div class="card"><div class="card-head"><h3>⇩ File de téléchargement</h3><small>MAX 2 SIMULTANÉS</small></div><div id="allJobs" class="jobs"><div class="empty">Aucun téléchargement.</div></div></div>
+</section>
+
+<section class="page" id="page-history">
+ <div class="hero"><div class="eyebrow">YOUR MEDIA LIBRARY</div><h1>My <span class="gradient">Library.</span></h1><div class="sub">Tous tes fichiers téléchargés.</div></div>
+ <div class="card"><div class="card-head"><h3>◷ Bibliothèque</h3><button class="btn soft" id="clearHistory">Tout effacer</button></div><div id="historyList"><div class="empty">Bibliothèque vide.</div></div></div>
+</section>
+
+<section class="page" id="page-player">
+ <div class="hero"><div class="eyebrow">AUDIO EXPERIENCE</div><h1>Audio <span class="gradient">Player.</span></h1><div class="sub">Écoute tes fichiers audio directement ici.</div></div>
+ <div class="card">
+  <div class="player">
+   <div class="disc">♫</div>
+   <div><div class="player-title" id="playerTitle">Aucun morceau sélectionné</div><div class="player-meta">NOTUBE AUDIO STUDIO</div><audio id="audio" controls preload="metadata"></audio></div>
+  </div>
+ </div>
+ <div class="card"><div class="card-head"><h3>♫ Tes fichiers audio</h3></div><div id="audioList" class="empty">Chargement...</div></div>
+</section>
+
+<section class="page" id="page-metadata">
+ <div class="hero"><div class="eyebrow">AUDIO EDITOR</div><h1>Metadata <span class="gradient">Studio.</span></h1><div class="sub">Personnalise les informations de tes fichiers audio.</div></div>
+ <div class="card">
+  <div class="card-head"><h3>✎ Éditeur de tags</h3></div>
+  <select id="metadataFile" class="library-select"><option value="">Choisir un fichier audio...</option></select>
+  <div class="metadata-grid" style="margin-top:15px">
+   <div class="field"><label>TITRE</label><input id="metaTitle" placeholder="Titre du morceau"></div>
+   <div class="field"><label>ARTISTE</label><input id="metaArtist" placeholder="Nom de l'artiste"></div>
+   <div class="field"><label>ALBUM</label><input id="metaAlbum" placeholder="Nom de l'album"></div>
+  </div>
+  <button class="btn primary" id="saveMetadata" style="margin-top:15px;width:100%">Enregistrer les métadonnées</button>
+  <p class="sub">Les tags existants sont conservés autant que possible. Les pochettes personnalisées seront ajoutées dans une prochaine version.</p>
+ </div>
+</section>
+
+<section class="page" id="page-playlist">
+ <div class="hero"><div class="eyebrow">PLAYLIST CENTER</div><h1>Playlist <span class="gradient">Manager.</span></h1><div class="sub">Récupère une playlist de contenus que tu es autorisé à télécharger.</div></div>
+ <div class="card">
+  <div class="card-head"><h3>▤ Importer une playlist</h3></div>
+  <input id="playlistUrl" class="library-select" placeholder="Lien de playlist...">
+  <select id="playlistFormat" class="library-select" style="margin-top:10px">
+   <option value="mp3_320">MP3 320</option><option value="mp3_192">MP3 192</option><option value="mp3_128">MP3 128</option><option value="mp4_720">MP4 720p</option><option value="mp4_1080">MP4 1080p</option>
+  </select>
+  <button class="btn primary" id="importPlaylist" style="width:100%;margin-top:12px">Importer les éléments ↗</button>
+  <div id="playlistStatus" class="sub" style="margin-top:12px"></div>
+  <p class="sub">Limite de 20 éléments par import et 12 tâches en attente ou actives.</p>
+ </div>
+</section>
+
+<footer>NOTUBE UNLIMITED V3 · ULTRA GLASS · LOCAL MEDIA STUDIO</footer>
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let videoUrl="",videoTitle="",jobs=[],history=[];
+let selectedFormat="mp3_320";
+
+function toast(msg){
+ const t=$("toast");t.textContent=msg;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2600);
+}
+function escapeHtml(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function api(url,options={}){
+ const r=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+ const d=await r.json().catch(()=>({error:"Réponse invalide"}));
+ if(!r.ok)throw new Error(d.error||"Erreur serveur");
+ return d;
+}
+function page(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===name));
+ $("page-"+name).classList.add("active");
+ $("pageTitle").textContent={
+ home:"Dashboard",queue:"Download Manager",history:"Bibliothèque",
+ player:"Audio Player",metadata:"Metadata Studio",playlist:"Playlist Manager"
+ }[name];
+ if(name==="history")loadHistory();
+ if(name==="player")loadAudio();
+ if(name==="metadata")loadMetadata();
+}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>page(n.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(n=>n.onclick=()=>page(n.dataset.goto));
+
+function formatDuration(s){
+ return s?Math.floor(s/60)+" min "+Math.floor(s%60)+" s":"Durée inconnue";
+}
+$("analyze").onclick=async()=>{
+ const url=$("url").value.trim();
+ if(!url)return toast("Colle un lien.");
+ $("analyze").disabled=true;
+ $("status").textContent="⏳ Analyse en cours...";
+ $("preview").style.display="none";$("formats").style.display="none";
+ try{
+  const d=await api("/api/info",{method:"POST",body:JSON.stringify({url})});
+  videoUrl=url;videoTitle=d.title;
+  $("videoTitle").textContent=d.title;
+  $("videoMeta").textContent=d.uploader+" · "+formatDuration(d.duration)+" · "+d.formats.length+" formats détectés";
+  $("thumb").src=d.thumbnail||"";$("thumb").style.display=d.thumbnail?"block":"none";
+  $("preview").style.display="grid";$("formats").style.display="block";
+  $("status").textContent="✓ Analyse terminée. Choisis ton format.";
+  toast("Analyse terminée !");
+ }catch(e){$("status").textContent="⚠ "+e.message}
+ finally{$("analyze").disabled=false}
+};
+document.querySelectorAll(".format").forEach(btn=>{
+ btn.onclick=async()=>{
+  if(!videoUrl)return;
+  selectedFormat=btn.dataset.format;
+  try{
+   await api("/api/download",{method:"POST",body:JSON.stringify({url:videoUrl,format:selectedFormat,title:videoTitle})});
+   toast("Ajouté à la file !");
+   page("queue");refresh();
+  }catch(e){toast(e.message)}
+ };
+});
+
+function jobCard(j){
+ const state={queued:"En attente",running:"En cours",done:"Terminé",error:"Erreur",cancelled:"Annulé"}[j.status]||j.status;
+ return `<div class="job">
+  <div class="jobtop"><div><div class="jobname">${escapeHtml(j.title)}</div><div class="jobmeta">${escapeHtml(j.format)} · ${Math.round(j.progress||0)}%</div></div><span class="state ${j.status}">${state}</span></div>
+  <div class="track"><div class="bar" style="width:${j.progress||0}%"></div></div>
+  <div class="jobfoot"><small>${escapeHtml(j.error|| (j.status==="done"?"Prêt à récupérer":j.status==="queued"?"Dans la file":"Traitement..."))}</small>
+  <div>${j.status==="done"?`<button class="linkbtn" onclick="downloadFile('${j.id}')">⬇ Fichier</button>`:""}
+  ${["running","queued"].includes(j.status)?`<button class="linkbtn" onclick="cancelJob('${j.id}')">✕ Annuler</button>`:""}</div></div>
+ </div>`;
+}
+async function loadJobs(){
+ try{
+  jobs=await api("/api/jobs");
+  const html=jobs.length?jobs.slice().reverse().map(jobCard).join(""):'<div class="empty">Aucune tâche.</div>';
+  $("allJobs").innerHTML=html;
+  $("recentJobs").innerHTML=jobs.length?jobs.slice(-3).reverse().map(jobCard).join(""):'<div class="empty">Aucune activité.</div>';
+ }catch(e){}
+}
+async function loadStats(){
+ try{
+  const d=await api("/api/stats");
+  $("statTotal").textContent=d.total;
+  $("statRunning").textContent=d.running+d.queued;
+  $("statStorage").textContent=d.storage<1048576?(d.storage/1024).toFixed(0)+" KB":(d.storage/1048576).toFixed(1)+" MB";
+ }catch(e){}
+}
+async function loadHistory(){
+ try{
+  history=await api("/api/history");
+  $("historyList").innerHTML=history.length?history.map(x=>`
+   <div class="history-row">
+    <div><div class="history-title">${escapeHtml(x.title)}</div><div class="history-meta">${escapeHtml(x.format)} · ${new Date(x.completedAt).toLocaleString("fr-FR")}</div></div>
+    <div class="actions"><button class="btn soft" onclick="downloadFile('${x.id}')">⬇</button><button class="btn danger" onclick="deleteFile('${x.id}')">✕</button></div>
+   </div>`).join(""):'<div class="empty">Bibliothèque vide.</div>';
+ }catch(e){toast(e.message)}
+}
+function downloadFile(id){
+ const a=document.createElement("a");a.href="/api/files/"+encodeURIComponent(id);
+ document.body.appendChild(a);a.click();a.remove();
+}
+async function cancelJob(id){
+ try{await api("/api/jobs/"+id+"/cancel",{method:"POST"});toast("Tâche annulée.");refresh()}
+ catch(e){toast(e.message)}
+}
+async function deleteFile(id){
+ try{await api("/api/history/"+id,{method:"DELETE"});toast("Fichier supprimé.");refresh();loadHistory();loadAudio();loadMetadata()}
+ catch(e){toast(e.message)}
+}
+$("clearHistory").onclick=async()=>{
+ if(!confirm("Supprimer tous les fichiers terminés ?"))return;
+ try{await api("/api/history",{method:"DELETE"});toast("Bibliothèque vidée.");refresh();loadHistory()}
+ catch(e){toast(e.message)}
+};
+
+async function audioItems(){
+ const h=await api("/api/history");
+ return h.filter(x=>/\.(mp3|m4a|wav|ogg|opus|aac|flac)$/i.test(x.filename||""));
+}
+async function loadAudio(){
+ try{
+  const items=await audioItems();
+  $("audioList").innerHTML=items.length?items.map(x=>`
+   <div class="history-row">
+    <div><div class="history-title">${escapeHtml(x.title)}</div><div class="history-meta">${escapeHtml(x.format)}</div></div>
+    <button class="btn soft" onclick="playAudio('${x.id}','${escapeHtml(x.title).replace(/'/g,"&#39;")}')">▶ Écouter</button>
+   </div>`).join(""):'<div class="empty">Aucun fichier audio disponible.</div>';
+ }catch(e){$("audioList").textContent=e.message}
+}
+function playAudio(id,title){
+ $("audio").src="/api/play/"+encodeURIComponent(id);
+ $("playerTitle").textContent=title;
+ $("audio").play().catch(()=>{});
+ page("player");
+}
+async function loadMetadata(){
+ try{
+  const items=await audioItems();
+  $("metadataFile").innerHTML='<option value="">Choisir un fichier audio...</option>'+items.map(x=>`<option value="${x.id}">${escapeHtml(x.title)}</option>`).join("");
+ }catch(e){}
+}
+$("saveMetadata").onclick=async()=>{
+ const id=$("metadataFile").value;
+ if(!id)return toast("Choisis un fichier audio.");
+ try{
+  const d=await api("/api/metadata/"+id,{method:"POST",body:JSON.stringify({
+   title:$("metaTitle").value,artist:$("metaArtist").value,album:$("metaAlbum").value
+  })});
+  toast(d.message);loadHistory();
+ }catch(e){toast(e.message)}
+};
+$("importPlaylist").onclick=async()=>{
+ const url=$("playlistUrl").value.trim();
+ const format=$("playlistFormat").value;
+ if(!url)return toast("Colle un lien de playlist.");
+ $("importPlaylist").disabled=true;
+ $("playlistStatus").textContent="Analyse de la playlist...";
+ try{
+  const d=await api("/api/playlist",{method:"POST",body:JSON.stringify({url,format})});
+  $("playlistStatus").textContent=d.count+" éléments ajoutés : "+d.title;
+  toast("Playlist importée !");
+  page("queue");refresh();
+ }catch(e){$("playlistStatus").textContent=e.message}
+ finally{$("importPlaylist").disabled=false}
+};
+async function refresh(){await loadJobs();await loadStats()}
+refresh();
+setInterval(refresh,1800);
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>

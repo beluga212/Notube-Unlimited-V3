@@ -1,0 +1,19 @@
+{
+  "name": "NOTUBE UNLIMITED V3",
+  "short_name": "NOTUBE",
+  "description": "Ultra Glass Media Studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090711",
+  "theme_color": "#090711",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
